@@ -13,7 +13,7 @@ interface IGhostLock {
     void exit() = 1;
 
     /** Write bytes to a path (used to stage the exploit library). */
-    boolean pushFile(String path, byte[] data) = 2;
+    boolean pushFile(String path, in byte[] data) = 2;
 
     /** Run a short command and return its combined output. */
     String runShell(String script, int timeoutSec) = 3;
@@ -23,7 +23,7 @@ interface IGhostLock {
      * The host process never exits, so the caller must not block on it -- it
      * polls readText() on the fsync'd diagnostic instead.
      */
-    boolean startFire(String soPath, String diagPath, String outPath, String[] env) = 4;
+    boolean startFire(String soPath, String diagPath, String outPath, in String[] env) = 4;
 
     /** Read a text file (the diagnostic), or null if it is not there yet. */
     String readText(String path) = 5;
