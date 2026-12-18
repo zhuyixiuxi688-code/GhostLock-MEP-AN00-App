@@ -23,7 +23,7 @@ public final class BootImage {
     public static final String EXPECTED_KERNEL =
             "6.6.118-android15-8-gf17133276a57-abogki518694926-4k";
 
-    private static final int ANDROID_MAGIC = 0x414e44524f494421; // "ANDROID!"
+   private static final long ANDROID_MAGIC = 0x414e44524f494421L; // "ANDROID!"
     private static final int PAGE = 4096;
     private static final byte[] NEEDLE = "Linux version ".getBytes();
 
